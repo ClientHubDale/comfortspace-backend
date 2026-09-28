@@ -1,0 +1,16 @@
+# The database is MongoDB Atlas, so only the API runs here.
+#   docker compose up --build -d       start
+#   docker compose logs -f backend     follow logs
+#   docker compose exec backend npm run seed   load the initial Services & Projects
+services:
+  backend:
+    build: .
+    image: comfortspace-backend
+    container_name: comfortspace-backend
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: "5000" # inside the container; PORT in .env only picks the host port
+    ports:
+      - "${PORT:-5000}:5000"
+    restart: unless-stopped

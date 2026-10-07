@@ -17,8 +17,9 @@ export const logoAttachment = {
 };
 
 const COMPANY = {
-  name: 'Comfort Space Pvt. Ltd.',
-  address: '#48, 2nd Floor, 100 Feet Ring Road, BTM Layout 2nd Stage, Bangalore, Karnataka - 560076',
+  name: 'Comfort Space Designs Pvt. Ltd.',
+  address: '# 32, Shivapura, Airport Road, Bagalur Cross, Kattigenahalli, Yelahanka, Bangalore - 560063',
+  phone: '080-6646 9013',
 };
 
 const C = {

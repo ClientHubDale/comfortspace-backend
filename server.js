@@ -1,9 +1,13 @@
 import env from './src/config/env.js';
 import connectDB from './src/config/db.js';
 import app from './src/app.js';
+import { verifyCloudinary } from './src/config/cloudinary.js';
+import { verifyMailer } from './src/config/mailer.js';
 import mongoose from 'mongoose';
 
 await connectDB();
+verifyCloudinary(); // logs the result; never blocks startup
+verifyMailer();
 
 const server = app.listen(env.PORT, () => {
   console.log(`[Server] comfortspace-backend (${env.NODE_ENV}) listening on port ${env.PORT}`);

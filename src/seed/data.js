@@ -163,7 +163,10 @@ export const projects = [
     ],
     "featured": true,
     "order": 0,
-    "isPublished": true
+    "isPublished": true,
+    "isFlagship": true,
+    "progress": 0,
+    "stage": ""
   },
   {
     "slug": "proj-1",
@@ -199,7 +202,10 @@ export const projects = [
     ],
     "featured": true,
     "order": 1,
-    "isPublished": true
+    "isPublished": true,
+    "isFlagship": false,
+    "progress": 0,
+    "stage": ""
   },
   {
     "slug": "proj-2",
@@ -235,7 +241,10 @@ export const projects = [
     ],
     "featured": true,
     "order": 2,
-    "isPublished": true
+    "isPublished": true,
+    "isFlagship": false,
+    "progress": 0,
+    "stage": ""
   },
   {
     "slug": "proj-3",
@@ -267,7 +276,10 @@ export const projects = [
     ],
     "featured": true,
     "order": 3,
-    "isPublished": true
+    "isPublished": true,
+    "isFlagship": false,
+    "progress": 85,
+    "stage": "Finishing & MEP Commissioning"
   },
   {
     "slug": "proj-4",
@@ -303,7 +315,10 @@ export const projects = [
     ],
     "featured": true,
     "order": 4,
-    "isPublished": true
+    "isPublished": true,
+    "isFlagship": false,
+    "progress": 0,
+    "stage": ""
   },
   {
     "slug": "proj-5",
@@ -334,7 +349,10 @@ export const projects = [
     ],
     "featured": true,
     "order": 5,
-    "isPublished": true
+    "isPublished": true,
+    "isFlagship": false,
+    "progress": 0,
+    "stage": ""
   },
   {
     "slug": "proj-6",
@@ -365,6 +383,141 @@ export const projects = [
     ],
     "featured": false,
     "order": 6,
+    "isPublished": true,
+    "isFlagship": false,
+    "progress": 0,
+    "stage": ""
+  },
+  {
+    "slug": "mcd-raipur",
+    "title": "McDonald's — Raipur",
+    "client": "Hardcastle Restaurants Pvt. Ltd.",
+    "category": "hospitality-retail",
+    "city": "Raipur",
+    "state": "Chhattisgarh",
+    "type": "QSR Restaurant",
+    "status": "Ongoing",
+    "year": "2026",
+    "image": {
+      "url": "/assets/images/mcd-hyd-entrance.jpg",
+      "publicId": null
+    },
+    "gallery": [
+      {
+        "url": "/assets/images/mcd-hyd-entrance.jpg",
+        "publicId": null
+      }
+    ],
+    "description": "Turnkey McDonald's build for Hardcastle Restaurants in Raipur, Chhattisgarh — currently at the civil framing & partitioning stage.",
+    "scope": [
+      "Civil Construction",
+      "Turnkey Interiors",
+      "MEP & HVAC"
+    ],
+    "featured": false,
+    "isFlagship": false,
+    "progress": 65,
+    "stage": "Civil Framing & Partitioning",
+    "order": 7,
+    "isPublished": true
+  },
+  {
+    "slug": "mcd-vr-mall-bengaluru",
+    "title": "McDonald's — VR Mall, Bengaluru",
+    "client": "Hardcastle Restaurants Pvt. Ltd.",
+    "category": "hospitality-retail",
+    "city": "VR Mall",
+    "state": "Karnataka",
+    "type": "QSR Restaurant",
+    "status": "Ongoing",
+    "year": "2026",
+    "image": {
+      "url": "/assets/images/mcd-hyd-kiosks.jpg",
+      "publicId": null
+    },
+    "gallery": [
+      {
+        "url": "/assets/images/mcd-hyd-kiosks.jpg",
+        "publicId": null
+      }
+    ],
+    "description": "Turnkey McDonald's build for Hardcastle Restaurants in VR Mall, Bengaluru, Karnataka — currently at the interior fit-out & ceiling stage.",
+    "scope": [
+      "Civil Construction",
+      "Turnkey Interiors",
+      "MEP & HVAC"
+    ],
+    "featured": false,
+    "isFlagship": false,
+    "progress": 75,
+    "stage": "Interior Fit-Out & Ceiling",
+    "order": 8,
+    "isPublished": true
+  },
+  {
+    "slug": "mcd-nagpur",
+    "title": "McDonald's — Nagpur",
+    "client": "Hardcastle Restaurants Pvt. Ltd.",
+    "category": "hospitality-retail",
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "type": "QSR Restaurant",
+    "status": "Ongoing",
+    "year": "2026",
+    "image": {
+      "url": "/assets/images/mcd-hyd-mccafe-bar.jpg",
+      "publicId": null
+    },
+    "gallery": [
+      {
+        "url": "/assets/images/mcd-hyd-mccafe-bar.jpg",
+        "publicId": null
+      }
+    ],
+    "description": "Turnkey McDonald's build for Hardcastle Restaurants in Nagpur, Maharashtra — currently at the mep rough-in & flooring stage.",
+    "scope": [
+      "Civil Construction",
+      "Turnkey Interiors",
+      "MEP & HVAC"
+    ],
+    "featured": false,
+    "isFlagship": false,
+    "progress": 50,
+    "stage": "MEP Rough-in & Flooring",
+    "order": 9,
+    "isPublished": true
+  },
+  {
+    "slug": "mcd-makwa",
+    "title": "McDonald's — Makwa",
+    "client": "Hardcastle Restaurants Pvt. Ltd.",
+    "category": "hospitality-retail",
+    "city": "Makwa",
+    "state": "Gujarat",
+    "type": "QSR Restaurant",
+    "status": "Ongoing",
+    "year": "2026",
+    "image": {
+      "url": "/assets/images/mcd-hyd-dining-rings.jpg",
+      "publicId": null
+    },
+    "gallery": [
+      {
+        "url": "/assets/images/mcd-hyd-dining-rings.jpg",
+        "publicId": null
+      }
+    ],
+    "description": "Turnkey McDonald's build for Hardcastle Restaurants in Makwa, Gujarat — currently at the pre-commencement civil works stage.",
+    "scope": [
+      "Civil Construction",
+      "Turnkey Interiors",
+      "MEP & HVAC"
+    ],
+    "featured": false,
+    "isFlagship": false,
+    "progress": 30,
+    "stage": "Pre-Commencement Civil Works",
+    "order": 10,
     "isPublished": true
   }
 ];

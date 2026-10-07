@@ -18,8 +18,10 @@ const findOr404 = async (Model, id) => {
  * Admin CRUD handlers shared by Services and Projects.
  * Deleting a document, or dropping an image from it, also removes the file
  * from Cloudinary so the media library does not fill up with orphans.
+ * `afterSave(doc)` runs after every create / update / toggle (e.g. to keep a
+ * single flagship project).
  */
-export const makeAdminCrud = (Model) => ({
+export const makeAdminCrud = (Model, { afterSave = async () => {} } = {}) => ({
   list: async (req, res) => {
     const items = await Model.find().sort({ order: 1, createdAt: 1 });
     res.json({ success: true, data: items });
@@ -37,6 +39,7 @@ export const makeAdminCrud = (Model) => ({
       body.order = last ? last.order + 1 : 0;
     }
     const doc = await Model.create(body);
+    await afterSave(doc);
     res.status(201).json({ success: true, data: doc });
   },
 
@@ -49,6 +52,7 @@ export const makeAdminCrud = (Model) => ({
 
     doc.set(body);
     await doc.save();
+    await afterSave(doc);
 
     const after = new Set(imageIds(doc));
     await deleteImages(before.filter((id) => !after.has(id)));
@@ -59,6 +63,7 @@ export const makeAdminCrud = (Model) => ({
     const doc = await findOr404(Model, req.params.id);
     doc.set(req.body);
     await doc.save();
+    await afterSave(doc);
     res.json({ success: true, data: doc });
   },
 

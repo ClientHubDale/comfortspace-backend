@@ -24,6 +24,11 @@ const projectSchema = new mongoose.Schema(
     description: { type: String, trim: true, default: '', maxlength: 3000 },
     scope: { type: [String], default: [] },
     featured: { type: Boolean, default: false, index: true },
+    // the one project shown as the flagship case study (Home spotlight + Gallery)
+    isFlagship: { type: Boolean, default: false, index: true },
+    // live site progress, shown in the Turnkey tracker while status is Ongoing
+    progress: { type: Number, min: 0, max: 100, default: 0 },
+    stage: { type: String, trim: true, default: '', maxlength: 120 },
     order: { type: Number, default: 0, index: true },
     isPublished: { type: Boolean, default: true, index: true },
   },

@@ -40,6 +40,17 @@ const schema = z.object({
   CLOUDINARY_API_KEY: z.string().optional(),
   CLOUDINARY_API_SECRET: z.string().optional(),
   CLOUDINARY_FOLDER: z.string().default('comfortspace'),
+
+  // Email alerts for new project inquiries — optional; without them enquiries are
+  // still saved and shown in the admin, only the email is skipped.
+  SMTP_HOST: z.string().optional(),
+  SMTP_PORT: z.coerce.number().int().positive().default(465),
+  SMTP_USER: z.string().optional(),
+  SMTP_PASS: z.string().optional(),
+  MAIL_FROM: z.string().optional(),
+  LEAD_ALERT_TO: z.string().optional(),
+  // where "Open in admin" links in alert emails point
+  ADMIN_URL: z.string().default('http://localhost:5174'),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -62,4 +73,6 @@ export default {
     .map((url) => url.trim().replace(/\/+$/, ''))
     .filter(Boolean),
   cloudinaryConfigured: Boolean(env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET),
+  mailConfigured: Boolean(env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS),
+  adminUrl: env.ADMIN_URL.replace(/\/+$/, ''),
 };

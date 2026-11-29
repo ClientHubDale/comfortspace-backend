@@ -331,13 +331,37 @@ export const projects = [
     "status": "Handed Over",
     "year": "2023",
     "image": {
-      "url": "/assets/images/mcd-hyd-dining-rings.jpg",
-      "publicId": null
+      "url": "https://res.cloudinary.com/liksdnb5/image/upload/v1791788715/nirogpharma/hvybbdcuuwldgbf0klky.jpg",
+      "publicId": "nirogpharma/hvybbdcuuwldgbf0klky"
     },
     "gallery": [
       {
-        "url": "/assets/images/mcd-hyd-dining-rings.jpg",
-        "publicId": null
+        "url": "https://res.cloudinary.com/liksdnb5/image/upload/v1791788715/nirogpharma/hvybbdcuuwldgbf0klky.jpg",
+        "publicId": "nirogpharma/hvybbdcuuwldgbf0klky"
+      },
+      {
+        "url": "https://res.cloudinary.com/liksdnb5/image/upload/v1791788717/nirogpharma/hqtuwfakjejbbusijedc.jpg",
+        "publicId": "nirogpharma/hqtuwfakjejbbusijedc"
+      },
+      {
+        "url": "https://res.cloudinary.com/liksdnb5/image/upload/v1791788720/nirogpharma/y9kjd8p47tccf35sdffs.jpg",
+        "publicId": "nirogpharma/y9kjd8p47tccf35sdffs"
+      },
+      {
+        "url": "https://res.cloudinary.com/liksdnb5/image/upload/v1791788722/nirogpharma/ku7oxhhwvvpgh6lhg1ks.jpg",
+        "publicId": "nirogpharma/ku7oxhhwvvpgh6lhg1ks"
+      },
+      {
+        "url": "https://res.cloudinary.com/liksdnb5/image/upload/v1791788723/nirogpharma/yrn8cpzxahkxjm8s1cyw.jpg",
+        "publicId": "nirogpharma/yrn8cpzxahkxjm8s1cyw"
+      },
+      {
+        "url": "https://res.cloudinary.com/liksdnb5/image/upload/v1791788726/nirogpharma/o6mceknw262rblwjoglg.jpg",
+        "publicId": "nirogpharma/o6mceknw262rblwjoglg"
+      },
+      {
+        "url": "https://res.cloudinary.com/liksdnb5/image/upload/v1791788728/nirogpharma/jyocco4aczzfptc7pzc1.jpg",
+        "publicId": "nirogpharma/jyocco4aczzfptc7pzc1"
       }
     ],
     "description": "Warm, authentic Neapolitan dining ambiance built with rustic brick finishes, open-kitchen mosaic wood-fired oven housing, bespoke dining tables, and high-efficiency kitchen exhaust systems.",

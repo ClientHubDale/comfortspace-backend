@@ -6,13 +6,14 @@ import Service from '../models/Service.js';
 import Project from '../models/Project.js';
 import requireAdmin from '../middleware/auth.js';
 import validate from '../middleware/validate.js';
-import upload from '../middleware/upload.js';
+import upload, { uploadPdf } from '../middleware/upload.js';
 import { loginSchema, serviceSchema, projectSchema, toggleSchema, reorderSchema, deleteUploadsSchema, leadSchema, leadUpdateSchema } from '../validators/schemas.js';
 import { login, me } from '../controllers/authController.js';
 import { listServices, getService, listProjects, getProject } from '../controllers/publicController.js';
 import { makeAdminCrud } from '../controllers/crudFactory.js';
 import { uploadImages, deleteUpload } from '../controllers/uploadController.js';
 import { createLead, listLeads, leadSummary, getLead, updateLead, deleteLead, exportLeads } from '../controllers/leadController.js';
+import { getPdf, servePdf, uploadOrUpdatePdf, updatePdfDetails, deletePdf } from '../controllers/companyPdfController.js';
 
 const router = Router();
 
@@ -59,6 +60,8 @@ router.get('/services', listServices);
 router.get('/services/:slug', getService);
 router.get('/projects', listProjects);
 router.get('/projects/:slug', getProject);
+router.get('/company-pdf', getPdf);
+router.get('/company-pdf/file', servePdf);
 
 /* ---------- project inquiries (website form) ---------- */
 const leadLimiter = rateLimit({
@@ -102,5 +105,10 @@ router.delete('/admin/leads/:id', requireAdmin, deleteLead);
 
 router.post('/admin/uploads', requireAdmin, upload.array('images', 10), uploadImages);
 router.delete('/admin/uploads', requireAdmin, validateOptional(deleteUploadsSchema), deleteUpload);
+
+router.get('/admin/company-pdf', requireAdmin, getPdf);
+router.post('/admin/company-pdf', requireAdmin, uploadPdf.single('pdf'), uploadOrUpdatePdf);
+router.patch('/admin/company-pdf', requireAdmin, updatePdfDetails);
+router.delete('/admin/company-pdf', requireAdmin, deletePdf);
 
 export default router;

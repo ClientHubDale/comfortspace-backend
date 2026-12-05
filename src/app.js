@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import env from './config/env.js';
+import connectDB from './config/db.js';
 import requestLogger from './middleware/requestLogger.js';
 import routes from './routes/index.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
@@ -33,6 +34,16 @@ app.use(requestLogger);
 app.use(express.json({ limit: '1mb' }));
 
 app.get('/', (req, res) => res.json({ name: 'comfortspace-backend', docs: '/api/health' }));
+
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (e) {
+    next(e);
+  }
+});
+
 app.use('/api', routes);
 
 app.use(notFound);

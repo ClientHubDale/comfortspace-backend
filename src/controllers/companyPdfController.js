@@ -3,6 +3,9 @@ import fs from 'fs';
 import CompanyPdf from '../models/CompanyPdf.js';
 import ApiError from '../utils/ApiError.js';
 
+const PUBLIC_FALLBACK_PDF_URL =
+  process.env.PUBLIC_PDF_URL || 'https://www.comfortspace.in/ComfortSpace-Company-Profile.pdf';
+
 const getFallbackPath = () => {
   const localWebsitePdf = path.resolve('../comfortspace/public/ComfortSpace-Company-Profile.pdf');
   if (fs.existsSync(localWebsitePdf)) return localWebsitePdf;
@@ -34,7 +37,15 @@ export const getPdf = async (req, res) => {
 
     return res.json({
       success: true,
-      data: null,
+      data: {
+        title: 'Comfort Space Company Profile',
+        originalName: 'ComfortSpace-Company-Profile.pdf',
+        filename: 'ComfortSpace-Company-Profile.pdf',
+        size: 10166700,
+        url: PUBLIC_FALLBACK_PDF_URL,
+        isPublished: true,
+        isDefault: true,
+      },
     });
   }
 
@@ -70,7 +81,7 @@ export const servePdf = async (req, res) => {
   }
 
   if (!targetPath || !fs.existsSync(targetPath)) {
-    throw new ApiError(404, 'No company PDF document is currently available');
+    return res.redirect(302, PUBLIC_FALLBACK_PDF_URL);
   }
 
   res.setHeader('Content-Type', 'application/pdf');
